@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+}
+
+/* ─── Dark mode (default) ─── */
+:root {
+  --background: #080808;
+  --foreground: #f0ece4;
+  --card: #111111;
+  --card-foreground: #f0ece4;
+  --primary: #f59e0b;
+  --primary-foreground: #080808;
+  --secondary: #161616;
+  --secondary-foreground: #f0ece4;
+  --muted: #1a1a1a;
+  --muted-foreground: #6b6b6b;
+  --accent: #f59e0b;
+  --accent-foreground: #080808;
+  --border: #222222;
+  --input: #1a1a1a;
+  --ring: #f59e0b;
+  --radius: 0.5rem;
+  --destructive: oklch(0.704 0.191 22.216);
+  --sidebar: #111111;
+  --sidebar-foreground: #f0ece4;
+  --sidebar-primary: #f59e0b;
+  --sidebar-primary-foreground: #080808;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #f0ece4;
+  --sidebar-border: #222222;
+  --sidebar-ring: #f59e0b;
+  --popover: #111111;
+  --popover-foreground: #f0ece4;
+  --glow: rgba(245, 158, 11, 0.18);
+  --glow-strong: rgba(245, 158, 11, 0.32);
+}
+
+/* ─── Light mode ─── */
+.light {
+  --background: #f5f0e8;
+  --foreground: #0f0f0f;
+  --card: #ede8df;
+  --card-foreground: #0f0f0f;
+  --primary: #d97706;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e2d9;
+  --secondary-foreground: #0f0f0f;
+  --muted: #e2dcd3;
+  --muted-foreground: #6b6559;
+  --accent: #d97706;
+  --accent-foreground: #ffffff;
+  --border: #cec8be;
+  --input: #e2dcd3;
+  --ring: #d97706;
+  --popover: #ede8df;
+  --popover-foreground: #0f0f0f;
+  --glow: rgba(217, 119, 6, 0.14);
+  --glow-strong: rgba(217, 119, 6, 0.26);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+  a, button, [role="button"] {
+    cursor: none;
+  }
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--primary); }
+
+/* ─── Typography ─── */
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+/* ─── Amber glow ─── */
+.amber-glow {
+  box-shadow: 0 0 40px var(--glow), 0 0 80px var(--glow);
+}
+.text-amber-glow {
+  text-shadow: 0 0 40px var(--glow-strong);
+}
+
+/* ─── Clip reveal animation ─── */
+.clip-reveal {
+  clip-path: inset(0 0 100% 0);
+}
+.clip-reveal.revealed {
+  clip-path: inset(0 0 0% 0);
+  transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ─── Marquee ─── */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.marquee-left {
+  animation: marquee-left 20s linear infinite;
+}
+.marquee-right {
+  animation: marquee-right 28s linear infinite;
+}
+.marquee-left-slow {
+  animation: marquee-left 40s linear infinite;
+}
+
+/* ─── Char animation ─── */
+.char {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+}
+
+/* ─── Section number ─── */
+.section-number {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(6rem, 15vw, 14rem);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+}
+
+/* ─── Horizontal scroll container ─── */
+.h-scroll-track {
+  display: flex;
+  will-change: transform;
+}
+
+/* ─── Line animation ─── */
+.line-wrap {
+  overflow: hidden;
+  display: block;
+}
+
+/* ─── Noise texture ─── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.018;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: overlay;
+}
