@@ -1,3 +1,4 @@
+import { Preloader } from "@/components/_ui/Preloader";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
@@ -8,6 +9,7 @@ import { Contact, Footer } from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
+      <Preloader />
       <Hero />
       <About />
       <Skills />

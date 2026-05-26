@@ -1,12 +1,49 @@
 "use client";
 
 import { useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { skills } from "@/data/portfolio";
 
 const frontend = skills.filter((s) => s.category === "Frontend").map((s) => s.name);
 const backend  = skills.filter((s) => s.category === "Backend" || s.category === "Database").map((s) => s.name);
 const tools    = skills.filter((s) => s.category === "DevOps" || s.category === "Tools").map((s) => s.name);
+
+const coreStack = [
+  { name: "React / Next.js",   level: 95 },
+  { name: "TypeScript",        level: 88 },
+  { name: "Node.js / Express", level: 85 },
+  { name: "MongoDB",           level: 82 },
+  { name: "Tailwind CSS",      level: 93 },
+  { name: "REST API Design",   level: 87 },
+];
+
+function ProficiencyBar({ name, level, index }: { name: string; level: number; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-40px" });
+  return (
+    <div ref={ref} className="space-y-2.5">
+      <div className="flex justify-between items-baseline">
+        <span className="text-sm font-medium text-foreground">{name}</span>
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.3, delay: index * 0.08 + 0.85 }}
+          className="font-display font-bold text-sm text-primary"
+        >
+          {level}%
+        </motion.span>
+      </div>
+      <div className="h-px bg-border overflow-hidden">
+        <motion.div
+          className="h-full bg-primary origin-left"
+          initial={{ scaleX: 0 }}
+          animate={isInView ? { scaleX: level / 100 } : {}}
+          transition={{ duration: 1.2, delay: index * 0.08, ease: [0.76, 0, 0.24, 1] }}
+        />
+      </div>
+    </div>
+  );
+}
 
 function MarqueeRow({
   items,
@@ -64,8 +101,21 @@ export function Skills() {
       <MarqueeRow items={backend}  speed="marquee-right"     size="text-3xl" />
       <MarqueeRow items={tools}    speed="marquee-left-slow" size="text-2xl" />
 
+      {/* Core proficiency bars */}
+      <div className="max-w-7xl mx-auto px-6 mt-20 mb-20">
+        <div className="flex items-center gap-4 mb-10">
+          <span className="w-8 h-px bg-primary" />
+          <span className="text-xs text-primary font-medium tracking-[0.3em] uppercase">Core Expertise</span>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-x-20 gap-y-8">
+          {coreStack.map((s, i) => (
+            <ProficiencyBar key={s.name} name={s.name} level={s.level} index={i} />
+          ))}
+        </div>
+      </div>
+
       {/* Skill categories grid */}
-      <div className="max-w-7xl mx-auto px-6 mt-20">
+      <div className="max-w-7xl mx-auto px-6">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border">
           {[
             { label: "Frontend", items: frontend },

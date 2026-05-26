@@ -1,16 +1,35 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, animate, useInView, useMotionValue } from "framer-motion";
 import { personalInfo } from "@/data/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function StatItem({ value, label }: { value: string; label: string }) {
+function StatItem({ value, label, numericValue }: { value: string; label: string; numericValue: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-60px" });
+  const count = useMotionValue(0);
+  const [display, setDisplay] = useState(0);
+  const suffix = value.replace(/[0-9]/g, "");
+
+  useEffect(() => {
+    if (!isInView) return;
+    const controls = animate(count, numericValue, {
+      duration: 1.8,
+      ease: "easeOut",
+      onUpdate: (v) => setDisplay(Math.round(v)),
+    });
+    return controls.stop;
+  }, [isInView, count, numericValue]);
+
   return (
-    <div className="border-t border-border pt-4">
-      <div className="font-display font-bold text-3xl text-primary mb-1">{value}</div>
+    <div ref={ref} className="border-t border-border pt-4">
+      <div className="font-display font-bold text-3xl text-primary mb-1">
+        {display}{suffix}
+      </div>
       <div className="text-xs text-muted-foreground tracking-widest uppercase">{label}</div>
     </div>
   );
@@ -36,19 +55,20 @@ export function About() {
         }
       );
 
-      /* Text lines */
+      /* Text lines — clip-path wipe reveal */
       if (linesRef.current) {
         const lines = linesRef.current.querySelectorAll(".reveal-line");
         gsap.fromTo(
           lines,
-          { y: 40, opacity: 0 },
+          { y: 28, opacity: 0, clipPath: "inset(0 0 100% 0)" },
           {
             y: 0,
             opacity: 1,
-            stagger: 0.12,
-            duration: 0.8,
+            clipPath: "inset(0 0 0% 0)",
+            stagger: 0.15,
+            duration: 0.9,
             ease: "power3.out",
-            scrollTrigger: { trigger: linesRef.current, start: "top 80%" },
+            scrollTrigger: { trigger: linesRef.current, start: "top 82%" },
           }
         );
       }
@@ -85,7 +105,7 @@ export function About() {
             {/* Stats grid */}
             <div className="grid grid-cols-2 gap-x-8 gap-y-6">
               {personalInfo.stats.map((s) => (
-                <StatItem key={s.label} value={s.value} label={s.label} />
+                <StatItem key={s.label} value={s.value} label={s.label} numericValue={s.numericValue} />
               ))}
             </div>
           </div>
@@ -96,25 +116,42 @@ export function About() {
               {personalInfo.longBio}
             </p>
             <p className="reveal-line text-lg text-muted-foreground leading-relaxed">
-              Whether it&apos;s architecting a real-time messaging system handling millions of events,
-              optimising database queries that power entire platforms, or crafting an interaction
-              that makes users pause and notice — I care about every layer.
+              Whether it&apos;s building the booking flow behind Oppam&apos;s 40,000+ therapy sessions,
+              crafting destination UIs that convert on Club Travalet, or shipping a job portal
+              with role-based auth from the ground up — I care about every layer of the stack.
             </p>
             <p className="reveal-line text-lg text-muted-foreground leading-relaxed">
-              Currently open to full-time roles and freelance projects. If you have something
-              interesting, I&apos;d love to hear about it.
+              Based in Kerala, working globally. Currently open to full-time roles and freelance
+              projects. If you have something interesting, I&apos;d love to hear about it.
             </p>
 
-            {/* Tags row */}
-            <div className="reveal-line flex flex-wrap gap-2 pt-4">
-              {["Frontend Architecture", "Backend Systems", "Performance", "UI/UX"].map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs border border-border px-3 py-1.5 rounded-full text-muted-foreground font-medium tracking-wide"
-                >
-                  {tag}
-                </span>
-              ))}
+            {/* Draggable tags — grab and throw them */}
+            <div className="reveal-line pt-4">
+              <p className="text-[10px] text-muted-foreground/50 mb-3 tracking-widest uppercase font-medium select-none">
+                Drag these ↓
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {["MERN Stack", "Next.js", "TypeScript", "Kerala", "Open to Work", "Production First"].map((tag) => (
+                  <motion.span
+                    key={tag}
+                    drag
+                    dragConstraints={{ top: 0, left: 0, bottom: 0, right: 0 }}
+                    dragElastic={0.18}
+                    whileDrag={{
+                      scale: 1.12,
+                      zIndex: 50,
+                      boxShadow: "0 8px 30px color-mix(in srgb, var(--primary) 25%, transparent)",
+                      borderColor: "var(--primary)",
+                      color: "var(--primary)",
+                    }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.97 }}
+                    className="inline-block text-xs border border-border px-3 py-1.5 rounded-full text-muted-foreground font-medium tracking-wide cursor-grab active:cursor-grabbing select-none"
+                  >
+                    {tag}
+                  </motion.span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
