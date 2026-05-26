@@ -64,6 +64,13 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <button
+              onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true }))}
+              className="hidden md:flex items-center gap-1.5 text-[11px] text-muted-foreground border border-border px-2.5 py-1 rounded-lg hover:border-primary hover:text-primary transition-colors duration-200 font-mono"
+              aria-label="Open command palette"
+            >
+              <span>⌘K</span>
+            </button>
             <ThemeToggle />
             {/* Hamburger */}
             <button

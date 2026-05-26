@@ -18,10 +18,10 @@ export const personalInfo = {
   resume: "/resume.pdf",
   location: "Kozhikode, Kerala",
   stats: [
-    { label: "Years Experience",    value: "3+"   },
-    { label: "Projects Shipped",    value: "10+"  },
-    { label: "Technologies",        value: "30+"  },
-    { label: "Production Apps Live",   value: "5+"   },
+    { label: "Years Experience",     value: "3+",  numericValue: 3  },
+    { label: "Projects Shipped",     value: "10+", numericValue: 10 },
+    { label: "Technologies",         value: "30+", numericValue: 30 },
+    { label: "Production Apps Live", value: "5+",  numericValue: 5  },
   ],
 };
 
@@ -61,6 +61,7 @@ export const skills: Skill[] = [
 ];
 
 export type Project = {
+  slug: string;
   title: string;
   description: string;
   longDescription: string;
@@ -68,10 +69,13 @@ export type Project = {
   github: string;
   live: string;
   featured: boolean;
+  image?: string;
+  impact?: { value: string; label: string };
 };
 
 export const projects: Project[] = [
   {
+    slug: "oppam",
     title: "Oppam",
     description:
       "Kerala's first 24/7 online counselling platform — connecting users with verified therapists in Malayalam, Tamil, and English.",
@@ -81,8 +85,10 @@ export const projects: Project[] = [
     github: "",
     live: "https://oppam.me/",
     featured: true,
+    impact: { value: "40K+", label: "therapy hours served" },
   },
   {
+    slug: "club-travalet",
     title: "Club Travalet",
     description:
       "Travel platform with dynamic destination UIs, booking flows, and responsive layouts built with Next.js.",
@@ -92,8 +98,10 @@ export const projects: Project[] = [
     github: "",
     live: "https://www.clubtravalet.com/",
     featured: true,
+    impact: { value: "Live", label: "production platform" },
   },
   {
+    slug: "jobio",
     title: "JOBIO",
     description:
       "Full-featured job portal for hirers and seekers — job search, application submission, and employer interaction in one place.",
@@ -105,6 +113,7 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    slug: "gusto",
     title: "GUSTO",
     description:
       "Restaurant web app with user authentication, menu browsing, and profile management built with the MERN stack.",
@@ -116,6 +125,7 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    slug: "e-crop",
     title: "E-CROP",
     description:
       "Agricultural AI app with real-time wild animal attack alerts and plant disease detection from images for farmers.",

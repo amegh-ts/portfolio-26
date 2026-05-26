@@ -91,9 +91,10 @@
   }
   html {
     scroll-behavior: auto;
+    background: var(--background);
   }
   body {
-    background: var(--background);
+    background: transparent;
     color: var(--foreground);
     font-family: var(--font-sans), system-ui, sans-serif;
     cursor: none;

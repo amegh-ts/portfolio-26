@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { useRef, useState, useCallback, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/_ui/SocialIcons";
 import { personalInfo } from "@/data/portfolio";
@@ -35,6 +35,35 @@ function AnimatedText({
           </motion.span>
         </span>
       ))}
+    </span>
+  );
+}
+
+/* Cycles through role titles with a slide-up/down animation */
+function RoleCycler({ roles }: { roles: string[] }) {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setIndex((i) => (i + 1) % roles.length), 2600);
+    return () => clearInterval(t);
+  }, [roles.length]);
+  return (
+    <span
+      className="inline-flex overflow-hidden"
+      style={{ height: "1.35em", verticalAlign: "bottom" }}
+      aria-label={roles[index]}
+    >
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={index}
+          initial={{ y: "100%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-100%", opacity: 0 }}
+          transition={{ duration: 0.38, ease: [0.76, 0, 0.24, 1] }}
+          className="block"
+        >
+          {roles[index]}
+        </motion.span>
+      </AnimatePresence>
     </span>
   );
 }
@@ -91,12 +120,36 @@ function GeometricRing() {
   );
 }
 
+type Ripple = { id: number; x: number; y: number };
+
 export function Hero() {
+  const [ripples, setRipples] = useState<Ripple[]>([]);
+
+  const addRipple = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const id   = Date.now() + Math.random();
+    setRipples((r) => [...r, { id, x: e.clientX - rect.left, y: e.clientY - rect.top }]);
+    setTimeout(() => setRipples((r) => r.filter((rip) => rip.id !== id)), 1400);
+  }, []);
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between pt-16 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-between pt-16 overflow-hidden cursor-crosshair"
+      onClick={addRipple}
     >
+      {/* Click ripples */}
+      {ripples.map((rip) => (
+        <motion.div
+          key={rip.id}
+          initial={{ scale: 0, opacity: 0.5 }}
+          animate={{ scale: 9, opacity: 0 }}
+          transition={{ duration: 1.4, ease: "easeOut" }}
+          style={{ left: rip.x, top: rip.y }}
+          className="absolute w-20 h-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/50 pointer-events-none z-5"
+        />
+      ))}
+
       {/* Geometric ring centerpiece */}
       <GeometricRing />
 
@@ -159,7 +212,7 @@ export function Hero() {
             className="flex flex-col items-start sm:items-end gap-3 shrink-0"
           >
             <span className="text-xs text-primary font-display font-semibold tracking-[0.2em] uppercase">
-              {personalInfo.roles[0]}
+              <RoleCycler roles={personalInfo.roles} />
             </span>
             <div className="flex items-center gap-5">
               <a

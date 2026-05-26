@@ -4,7 +4,9 @@ import "./globals.css";
 import { Providers } from "@/components/providers/Providers";
 import { CustomCursor } from "@/components/_ui/CustomCursor";
 import { Navbar } from "@/components/_ui/Navbar";
-import { Preloader } from "@/components/_ui/Preloader";
+import { ScrollProgress } from "@/components/_ui/ScrollProgress";
+import { CommandPalette } from "@/components/_ui/CommandPalette";
+import { WorldBackground } from "@/components/_ui/WorldBackground";
 import { personalInfo } from "@/data/portfolio";
 
 // TODO: Replace with your actual deployed portfolio domain
@@ -106,7 +108,9 @@ export default function RootLayout({
       </head>
       <body className="antialiased overflow-x-hidden">
         <Providers>
-          <Preloader />
+          <WorldBackground />
+          <ScrollProgress />
+          <CommandPalette />
           <CustomCursor />
           <Navbar />
           <main>{children}</main>
